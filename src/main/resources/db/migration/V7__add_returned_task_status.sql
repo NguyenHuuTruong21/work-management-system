@@ -1,0 +1,9 @@
+ALTER TABLE tasks DROP CONSTRAINT IF EXISTS tasks_status_check;
+
+ALTER TABLE tasks ADD CONSTRAINT tasks_status_check
+    CHECK (status IN (
+        'TODO', 'CONFIRMED', 'DOING', 'REVIEW', 'DONE', 'CANCELLED',
+        'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'REJECTED',
+        'SCHEDULED', 'POSTPONED', 'URGENT', 'ESCALATED',
+        'PENDING_APPROVAL', 'APPROVED', 'RETURNED'
+    ));

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: work-management
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/work_management_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+jwt:
+  secret: ${JWT_SECRET:this-is-a-very-secure-jwt-secret-key-2026-work-management}
+  expiration: 86400000
+
+security:
+  max-failed-attempts: 5
+  lock-time-minutes: 15
+
+task:
+  stagnation-hours: 72
