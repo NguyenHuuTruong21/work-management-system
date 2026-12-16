@@ -50,7 +50,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/users/profile/**", "/api/users/profile").authenticated()
                         .requestMatchers("/api/users/**").hasRole("ADMIN")
                         .requestMatchers("/api/reports/**")
-                        .hasAnyRole("ADMIN", "MANAGER", "DIRECTOR", "STAFF", "REVIEWER")
+                        .hasAnyRole("ADMIN", "MANAGER","DIRECTOR", "STAFF", "REVIEWER")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
