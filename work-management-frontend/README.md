@@ -19,3 +19,16 @@ Kiểm tra bản build và lint:
 npm run build
 npm run lint
 ```
+
+## Triển khai trên Render
+
+Backend và giao diện là hai dịch vụ riêng. URL Web Service backend chỉ phục vụ API; mở URL gốc backend không phải là trang giao diện và có thể trả về `403`.
+
+1. Tạo một **Static Site** trên Render từ thư mục `work-management-frontend`.
+2. Cấu hình build command `npm ci && npm run build` và publish directory `dist`.
+3. Thêm biến môi trường cho Static Site trước khi build:
+   - `VITE_API_URL=https://work-management-o3u5.onrender.com/api`
+4. Sau khi Static Site được tạo, sao chép origin của nó (ví dụ `https://ten-giao-dien.onrender.com`) vào biến môi trường `CORS_ALLOWED_ORIGINS` của Web Service backend. Chỉ nhập origin, không thêm `/api`.
+5. Redeploy cả hai dịch vụ. Truy cập URL Static Site để dùng ứng dụng; giữ nguyên URL Web Service để frontend gọi API.
+
+Nếu cần tải trực tiếp các đường dẫn như `/login` hoặc `/tasks`, thêm rewrite rule cho Static Site: source `/*`, destination `/index.html`, action **Rewrite**.
