@@ -24,17 +24,18 @@ ALTER TABLE tasks DROP CONSTRAINT IF EXISTS tasks_task_type_check;
 ALTER TABLE tasks ADD CONSTRAINT tasks_task_type_check
     CHECK (task_type IN ('NORMAL', 'DOCUMENT_PROCESSING', 'SUPPORT', 'MAINTENANCE', 'EMERGENCY'));
 
-INSERT INTO categories (name, description, color, active, created_at)
+INSERT INTO categories (name, description, color, active, created_at, updated_at)
 VALUES
-    ('Công văn hành chính', 'Công văn, văn bản và quy trình hành chính', '#2563eb', TRUE, CURRENT_TIMESTAMP),
-    ('Hồ sơ - giấy tờ', 'Hồ sơ, giấy tờ và tài liệu nghiệp vụ', '#7c3aed', TRUE, CURRENT_TIMESTAMP),
-    ('Số hóa - học liệu số', 'Số hóa tài liệu và sản xuất học liệu số', '#10b981', TRUE, CURRENT_TIMESTAMP),
-    ('Thư viện số - LMS', 'Thư viện số, LMS và nội dung điện tử', '#06b6d4', TRUE, CURRENT_TIMESTAMP),
-    ('Hỗ trợ người dùng', 'Yêu cầu hỗ trợ, sự cố và hướng dẫn người dùng', '#f59e0b', TRUE, CURRENT_TIMESTAMP),
-    ('Hạ tầng kỹ thuật', 'Hệ thống, máy chủ, mạng và hạ tầng kỹ thuật', '#ef4444', TRUE, CURRENT_TIMESTAMP)
+    ('Công văn hành chính', 'Công văn, văn bản và quy trình hành chính', '#2563eb', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Hồ sơ - giấy tờ', 'Hồ sơ, giấy tờ và tài liệu nghiệp vụ', '#7c3aed', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Số hóa - học liệu số', 'Số hóa tài liệu và sản xuất học liệu số', '#10b981', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Thư viện số - LMS', 'Thư viện số, LMS và nội dung điện tử', '#06b6d4', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Hỗ trợ người dùng', 'Yêu cầu hỗ trợ, sự cố và hướng dẫn người dùng', '#f59e0b', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Hạ tầng kỹ thuật', 'Hệ thống, máy chủ, mạng và hạ tầng kỹ thuật', '#ef4444', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 ON CONFLICT (name) DO UPDATE
 SET description = EXCLUDED.description,
     color = EXCLUDED.color,
-    active = TRUE;
+    active = TRUE,
+    updated_at = CURRENT_TIMESTAMP;
 
 COMMIT;
