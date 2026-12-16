@@ -515,6 +515,32 @@ class TaskWorkflowServiceTest {
     }
 
     @Test
+    @DisplayName("Xác nhận kiểm thử báo rõ khi chưa ghi nhận thông tin bàn giao")
+    void reviewerApprovalExplainsMissingHandoverInformation() {
+        Task task = Task.builder()
+                .id(516L)
+                .title("Kiểm thử dự án thiếu bàn giao")
+                .taskType(TaskType.NORMAL)
+                .status(TaskStatus.REVIEW)
+                .requiresApproval(true)
+                .priority(Priority.HIGH)
+                .creator(sampleUser)
+                .assignedReviewer(sampleUser)
+                .reviewerAssignmentResponseStatus(TaskAssignmentStatus.ACCEPTED)
+                .deliverable("Bộ tài liệu đã kiểm thử")
+                .build();
+        when(taskRepository.findById(516L)).thenReturn(Optional.of(task));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+
+        BusinessException exception = assertThrows(BusinessException.class,
+                () -> taskService.reviewApprove(516L, 1L, "Đạt kiểm thử", Role.REVIEWER));
+
+        assertEquals(
+                "Không thể xác nhận kiểm thử khi chưa hoàn tất thông tin bàn giao. Vui lòng ghi nhận nội dung bàn giao trước.",
+                exception.getMessage());
+    }
+
+    @Test
     @DisplayName("Kiểm tra viên có thể hoàn tất dự án không yêu cầu Ban Giám Đốc phê duyệt")
     void testReviewerApprovalCompletesNormalTaskWithoutDirectorApproval() {
         Task task = Task.builder()

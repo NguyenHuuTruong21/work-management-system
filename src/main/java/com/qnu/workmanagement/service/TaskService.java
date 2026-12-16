@@ -725,7 +725,7 @@ public class TaskService {
         task.setStatus(status);
 
         if (workflowService.isCompletedStatus(status)) {
-            validateHandoverForCompletion(task);
+            validateHandoverForCompletion(task, "kết thúc công việc");
             task.setCompletedAt(LocalDateTime.now());
             task.setActualEndedAt(LocalDateTime.now());
             if (task.getActualStartedAt() != null && task.getActualHours() == null) {
@@ -977,13 +977,14 @@ public class TaskService {
         return toDTO(saved);
     }
 
-    private void validateHandoverForCompletion(Task task) {
+    private void validateHandoverForCompletion(Task task, String action) {
         if (task.getDeliverable() == null || task.getDeliverable().isBlank()) {
-            throw new BusinessException("Không thể kết thúc công việc khi chưa ghi nhận kết quả bàn giao");
+            throw new BusinessException("Không thể " + action + " khi chưa ghi nhận kết quả bàn giao");
         }
         if (task.getHandoverNote() == null || task.getHandoverNote().isBlank()
                 || task.getHandoverAt() == null) {
-            throw new BusinessException("Không thể kết thúc công việc khi chưa hoàn tất thông tin bàn giao");
+            throw new BusinessException("Không thể " + action
+                    + " khi chưa hoàn tất thông tin bàn giao. Vui lòng ghi nhận nội dung bàn giao trước.");
         }
     }
 
@@ -1343,7 +1344,7 @@ public class TaskService {
                 .orElseThrow(() -> new BusinessException("Không tìm thấy người phê duyệt"));
         workflowService.validateTransition(task.getTaskType(), task.getStatus(), TaskStatus.DONE,
                 Boolean.TRUE.equals(task.getRequiresApproval()));
-        validateHandoverForCompletion(task);
+        validateHandoverForCompletion(task, "kết thúc công việc");
         task.setStatus(TaskStatus.DONE);
         task.setApprovedBy(approver);
         task.setApprovedAt(LocalDateTime.now());
@@ -1385,7 +1386,7 @@ public class TaskService {
         if (task.getTaskType() == TaskType.SUPPORT) {
             TaskStatus nextStatus = TaskStatus.RESOLVED;
             workflowService.validateTransition(task.getTaskType(), task.getStatus(), nextStatus, false);
-            validateHandoverForCompletion(task);
+            validateHandoverForCompletion(task, "xác nhận kiểm thử");
             task.setStatus(nextStatus);
             task.setReviewedBy(reviewer);
             task.setReviewedAt(LocalDateTime.now());
@@ -1415,7 +1416,7 @@ public class TaskService {
         TaskStatus nextStatus = requiresDirectorApproval ? TaskStatus.PENDING_APPROVAL : TaskStatus.DONE;
         workflowService.validateTransition(task.getTaskType(), task.getStatus(), nextStatus,
                 Boolean.TRUE.equals(task.getRequiresApproval()));
-        validateHandoverForCompletion(task);
+        validateHandoverForCompletion(task, "xác nhận kiểm thử");
         task.setStatus(nextStatus);
         task.setReviewedBy(reviewer);
         task.setReviewedAt(LocalDateTime.now());
